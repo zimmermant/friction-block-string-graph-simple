@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block pulled by a string: friction graph</title>
+<!--INLINE_CSS-->
+</head>
+<body>
+<main class="page">
+<h1>Block pulled by a string: friction graph</h1>
+<p id="from-link" hidden></p>
+<div class="fig-col">
+<svg id="fig" viewBox="0 0 740 300" role="img" aria-label="A steel block B on a wooden floor, pulled to the right by a string toward a low wall C, and the free-body diagram of B drawn as a point with its tension, friction, normal and weight forces"></svg>
+</div>
+<div class="side">
+<section id="controls" class="panel" aria-label="Friction controls">
+  <div class="fixed-note">μ = 0.40 (fixed)</div>
+  <div class="status-line">Status: <span id="status" class="status rest" aria-live="polite">At rest</span></div>
+  <div class="ctl gauge-ctl">
+    <div class="ctl-head"><b>Friction force</b> f = <b id="f-readout" class="readout">25.0</b>&nbsp;N</div>
+    <div class="zs">
+      <svg id="fgraph" class="fgraph" role="img" aria-label="Graph of the friction force f against the tension T, traced as T changes" viewBox="0 0 600 120"></svg>
+    </div>
+  </div>
+  <div class="ctl">
+    <div class="ctl-head"><label for="tension-slider"><b>Tension</b></label> T = <b id="tension-readout" class="readout">25.0</b>&nbsp;N</div>
+    <div class="zs">
+      <input type="range" id="tension-slider" min="0" max="60" step="0.5" value="25">
+      <div class="zl"><span>0.0&nbsp;N</span><span>60.0&nbsp;N</span></div>
+    </div>
+  </div>
+  <button type="button" id="reset" class="btn">Reset</button>
+</section>
+<a id="example-link" class="more" href="?t=50">Example link: T = 50.0&nbsp;N (B slides into wall C, again and again)</a>
+</div>
+</main>
+<!--INLINE_JS-->
+</body>
+</html>
