@@ -245,16 +245,17 @@ test('trace-replay: twenty replays add no dots (the same points again); Reset cl
   assert.ok(dots(els) <= 1, 'Reset leaves at most the reset state');
 });
 
-test('hold-cancel and reset-cancels-hold', async () => {
+test('endpoint-always-resets: changing T while B holds at the wall does not stop the auto-reset (Todd)', async () => {
   raf = [];
   const { els } = await boot('?t=50');
   globalThis.__friction.settle();
-  setT(els, 45);
-  assert.equal(els.status.textContent, 'At rest against wall C');
-  frames(200); assert.equal(els.status.textContent, 'At rest against wall C');
+  setT(els, 30);
+  assert.equal(els.status.textContent, 'Hit wall C: replaying');
+  frames(120);
+  assert.equal(els.status.textContent, 'At rest');
   setT(els, 50); globalThis.__friction.settle();
-  els.reset.fire('click'); frames(200);
-  assert.equal(els.status.textContent, 'Slipping — kinetic friction μₖN', 'P back to the link value 50 N: it slides from the start');
+  els.reset.fire('click'); frames(5);
+  assert.equal(els.status.textContent, 'Slipping — kinetic friction μₖN', 'T back to the link value 50 N: it slides from the start');
 });
 
 test('quiet while moving: the status is aria-busy while sliding or holding, not at rest', async () => {
@@ -262,5 +263,6 @@ test('quiet while moving: the status is aria-busy while sliding or holding, not 
   const { els } = await boot('?t=50');
   assert.equal(els.status.attrs['aria-busy'], 'true');
   globalThis.__friction.settle(); assert.equal(els.status.attrs['aria-busy'], 'true');   // holding at the wall
-  setT(els, 20); assert.equal(els.status.attrs['aria-busy'], 'false');                   // hold cancelled, at rest
+  setT(els, 20); assert.equal(els.status.attrs['aria-busy'], 'true', 'still holding: the auto-reset is coming');
+  frames(120); assert.equal(els.status.attrs['aria-busy'], 'false');   // back at the start, at rest
 });

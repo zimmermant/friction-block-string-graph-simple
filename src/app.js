@@ -5,7 +5,7 @@ import { createControls, statusView, controlsView, forceText } from './controls.
 import { graphView, renderGraph, traceAdd, traceKeep } from './graph.js';
 import { forces } from './physics.js';
 import { parsePresets, describePresets, presetsPinned } from './presets.js';
-import { MOTION_START, motionCheck, motionStep, motionCancelHold } from './motion.js';
+import { MOTION_START, motionCheck, motionStep } from './motion.js';
 
 const APP_TITLE = 'Block pulled by a string: friction graph';
 const ANIM_SPEED = 1;          // real time: a 2 m slide takes about 1.4-2 s, slow enough to watch (4 made it 0.35 s)
@@ -76,7 +76,7 @@ function appStart() {
     if (moving() && frame === null && typeof requestAnimationFrame === 'function') frame = requestAnimationFrame(tick);
   }
   function onInput() {
-    motion = motionCheck(store.getState(), motionCancelHold(motion));   // the slider moved: no replay; B stays put
+    motion = motionCheck(store.getState(), motion);   // a hold at an end-point keeps counting: it always auto-resets (Todd)
     draw();
     schedule();
   }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { W, normalForce, frictionMax, kineticFriction, forces } from '../src/physics.js';
-import { MOTION_START, X_WALL, HOLD_S, motionCheck, motionStep, motionCancelHold } from '../src/motion.js';
+import { MOTION_START, X_WALL, HOLD_S, motionCheck, motionStep } from '../src/motion.js';
 
 // Hand-derived at mu = 0.40: N = W = 98.1 N, f_max = 39.24 N, mu_k N = 0.75 * 0.40 * 98.1 = 29.43 N.
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} vs ${b}`);
@@ -90,14 +90,8 @@ test('replay-holds: if T now holds, the block comes back to rest at the start', 
   assert.deepEqual(motionStep(at(30), { ...WALL0, hold: 1.4 }, 0.2), { mode: 'rest', x: 0, v: 0, hold: null });
 });
 
-test('hold-cancel: a cancelled hold never replays; the block stays at the wall', () => {
-  let m = motionCancelHold({ ...WALL0, hold: 0.7 });
-  assert.equal(m.hold, null);
-  for (let i = 0; i < 300; i++) m = motionStep(at(50), m, 1 / 60);
-  assert.deepEqual(m, { mode: 'wall', x: X_WALL, v: 0, hold: null });
-});
 
 test('hold is pure: stepping a frozen holding state does not change it', () => {
   const h = Object.freeze({ ...WALL0, hold: 0.2 });
-  motionStep(at(50), h, 0.1); motionCancelHold(h);
+  motionStep(at(50), h, 0.1);
 });

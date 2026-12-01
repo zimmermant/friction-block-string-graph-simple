@@ -371,10 +371,6 @@ function motionStep(s, m, dt) {
   return { mode: 'slip', x, v, hold: null };
 }
 
-// The replay is cancelled (the slider moved during the hold): B stays at the wall.
-function motionCancelHold(m) {
-  return { ...m, hold: null };
-}
 
 // ===== svg.js =====
 const NS = 'http://www.w3.org/2000/svg';
@@ -951,7 +947,7 @@ function appStart() {
     if (moving() && frame === null && typeof requestAnimationFrame === 'function') frame = requestAnimationFrame(tick);
   }
   function onInput() {
-    motion = motionCheck(store.getState(), motionCancelHold(motion));   // the slider moved: no replay; B stays put
+    motion = motionCheck(store.getState(), motion);   // a hold at an end-point keeps counting: it always auto-resets (Todd)
     draw();
     schedule();
   }
